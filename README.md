@@ -1,1 +1,0 @@
-# QCM-Meca-Castro4v-
