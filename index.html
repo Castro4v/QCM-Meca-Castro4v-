@@ -1,200 +1,106 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071426">
-<title>Castro4v — QCM Mécanique du solide</title>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071426"><title>Castro4v — QCM avancé de mécanique du solide</title>
 <style>
-:root{--navy:#071426;--blue:#1677ff;--cyan:#62c7ff;--ink:#101827;--muted:#64748b;--paper:#f7faff;--line:#dce7f4;--good:#087f5b;--bad:#c0394b}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 12% 8%,#dceeff 0,transparent 28%),radial-gradient(circle at 90% 85%,#d8e8ff 0,transparent 30%),var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
-header{padding:18px clamp(16px,4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.3px}.logo-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#0b1b33,#1677ff);box-shadow:0 7px 18px #1677ff55;display:grid;place-items:center;color:white}
-.signature{font-weight:900;color:#1768d5;letter-spacing:1.4px;font-size:.85rem}
-main{width:min(1000px,calc(100% - 28px));margin:24px auto 70px}
-.hero{position:relative;overflow:hidden;background:linear-gradient(130deg,#071426,#102c50 65%,#126bd3);color:#fff;border-radius:28px;padding:clamp(25px,5vw,54px);box-shadow:0 24px 60px #0b326033;transform-style:preserve-3d}
-.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff26;border-radius:50%;width:260px;height:260px;right:-55px;top:-130px;transform:rotateX(62deg) rotateZ(28deg);box-shadow:0 0 0 22px #ffffff08,0 0 0 48px #ffffff06}
-.hero:after{width:170px;height:170px;right:110px;top:auto;bottom:-125px}
-.eyebrow{text-transform:uppercase;letter-spacing:2px;color:#8dccff;font-size:.75rem;font-weight:800}
-h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.04;margin:12px 0;max-width:700px}
-.hero p{color:#d6e8ff;max-width:650px;line-height:1.65}
-.hero .signature{color:#a9d9ff;margin-top:22px;display:block}
-.panel{background:#ffffffdf;border:1px solid #e1eaf5;border-radius:22px;padding:clamp(18px,3vw,30px);margin-top:22px;box-shadow:0 14px 35px #102b4b0c;backdrop-filter:blur(12px)}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h2{font-size:1.35rem;margin:0 0 8px}
-.muted{color:var(--muted);line-height:1.6}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.chip{font-size:.82rem;background:#edf5ff;border:1px solid #d8eaff;color:#174b86;border-radius:999px;padding:7px 11px;font-weight:700}
-button{border:0;border-radius:13px;padding:13px 18px;font-weight:800;font-size:.95rem;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
-button:hover{transform:translateY(-2px);box-shadow:0 10px 20px #0c4a8b25}
-button:focus-visible,input:focus-visible{outline:3px solid #75baff;outline-offset:3px}
-.primary{background:linear-gradient(110deg,#1268d5,#2494ff);color:#fff}
-.secondary{background:#edf4fc;color:#15365e;border:1px solid #d7e5f5}
-.ghost{background:transparent;color:#1768d5;border:1px solid #b8d7fb}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.hidden{display:none!important}
-.progress-wrap{height:8px;background:#e7eef7;border-radius:99px;overflow:hidden;margin:18px 0 7px}
-.progress{height:100%;width:0;background:linear-gradient(90deg,#1268d5,#55c5ff);transition:width .3s}
-.question-top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#55708e;font-size:.88rem;font-weight:800}
-.question{font-size:clamp(1.2rem,3vw,1.65rem);line-height:1.45;margin:24px 0;min-height:100px}
-.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.answer{background:#fff;border:1.5px solid #d7e4f2;padding:17px;border-radius:15px;text-align:left;color:#15263b}
-.answer.selected{border-color:#1677ff;background:#edf6ff;box-shadow:0 0 0 3px #1677ff18}
-.answer strong{display:block;font-size:1.05rem;margin-bottom:4px}
-.answer small{color:#71839a}
-.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
-.kicker{font-size:.78rem;color:#1768d5;text-transform:uppercase;letter-spacing:1.5px;font-weight:900}
-.result-score{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:950;letter-spacing:-3px;color:#0b3260}
-.result-list{display:grid;gap:12px;margin-top:20px}
-.review{border:1px solid var(--line);border-radius:16px;padding:17px;background:#fff}
-.review.correct{border-left:5px solid var(--good)}.review.wrong{border-left:5px solid var(--bad)}
-.review h3{font-size:1rem;margin:0 0 10px;line-height:1.45}
-.tag{font-size:.76rem;font-weight:900;border-radius:99px;padding:5px 9px;display:inline-block;margin:0 5px 8px 0}
-.tag.good{background:#e4f7ef;color:#087f5b}.tag.bad{background:#fff0f1;color:#b42335}.tag.neutral{background:#edf4fc;color:#315578}
-.explain{color:#42556d;line-height:1.6;margin:8px 0 0}
-.formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
-.formula{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 8px 20px #102b4b08}
-.formula h3{margin:0 0 9px;font-size:1rem;color:#123c70}
-.math{font-family:Georgia,serif;font-size:1.08rem;color:#071426;background:#f0f6ff;padding:11px;border-radius:10px;overflow-wrap:anywhere}
-.formula p{font-size:.88rem;color:#5b6c80;line-height:1.5;margin:10px 0 0}
-footer{text-align:center;color:#71839a;padding:25px;font-size:.85rem}
-footer b{color:#1768d5;letter-spacing:1.4px}
-@media(max-width:620px){.answers,.formula-grid{grid-template-columns:1fr}.nav button{flex:1}.hero{border-radius:20px}}
-@media(prefers-reduced-motion:no-preference){.hero{animation:floatin .7s ease both}.panel{animation:rise .55s ease both}@keyframes floatin{from{opacity:0;transform:perspective(900px) rotateX(7deg) translateY(18px)}to{opacity:1;transform:perspective(900px) rotateX(0) translateY(0)}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
-</style>
-</head>
-<body>
-<header><div class="logo"><span class="logo-mark">C4</span><span>CASTRO4V <span style="color:#1677ff">/ LAB</span></span></div><div class="signature">Castro4v</div></header>
-<main>
-<section class="hero">
- <div class="eyebrow">Entraînement interactif · Mécanique du solide</div>
- <h1>Teste ta maîtrise<br>du mouvement.</h1>
- <p>Des QCM Vrai/Faux différents à chaque session, une correction expliquée à la fin et une fiche de formules pour réviser les relations essentielles.</p>
- <span class="signature">SIGNATURE — Castro4v</span>
-</section>
-<section id="home" class="panel">
- <div class="section-head"><div><div class="kicker">Mode entraînement</div><h2>Prêt à commencer ?</h2></div><span class="chip">QCM aléatoire</span></div>
- <p class="muted">Chaque QCM contient 10 affirmations tirées au hasard dans une banque de questions. Réponds à toutes les questions puis consulte ton score et la correction détaillée. Tu peux relancer une session pour obtenir une autre sélection.</p>
- <div class="chips"><span class="chip">Cinématique</span><span class="chip">Torseurs</span><span class="chip">Inertie</span><span class="chip">Guldin</span><span class="chip">Bour & Rivals</span><span class="chip">Huygens-Steiner</span></div>
- <div class="row"><button class="primary" id="startBtn">Commencer un QCM →</button><button class="secondary" id="formulaBtn">Consulter les relations</button></div>
-</section>
-<section id="quiz" class="panel hidden">
- <div class="question-top"><span id="qCount">Question 1 / 10</span><span id="answered">0 réponse</span></div>
- <div class="progress-wrap"><div class="progress" id="progress"></div></div>
- <div class="kicker" id="topic">Cinématique</div>
- <div class="question" id="questionText"></div>
- <div class="answers">
-  <button class="answer" id="trueBtn"><strong>VRAI</strong><small>L’affirmation est correcte.</small></button>
-  <button class="answer" id="falseBtn"><strong>FAUX</strong><small>L’affirmation est incorrecte.</small></button>
- </div>
- <div class="nav"><button class="secondary" id="prevBtn">← Précédent</button><button class="primary" id="nextBtn">Suivant →</button></div>
- <div class="muted" style="font-size:.82rem;margin-top:13px">Tu peux changer ta réponse avant de terminer le QCM.</div>
- <div class="signature" style="text-align:right;margin-top:14px">Castro4v</div>
-</section>
-<section id="result" class="panel hidden">
- <div class="kicker">Résultat de la session</div><h2>QCM terminé !</h2>
- <div class="result-score" id="score">0 / 10</div><p class="muted" id="feedback"></p>
- <div class="row"><button class="primary" id="againBtn">Nouveau QCM ↻</button><button class="secondary" id="homeBtn">Accueil</button><button class="ghost" id="resultFormulaBtn">Fiche formules</button></div>
- <h2 style="margin-top:28px">Correction détaillée</h2><div id="reviewList" class="result-list"></div>
- <div class="signature" style="text-align:right;margin-top:20px">Castro4v</div>
-</section>
-<section id="formulas" class="panel hidden">
- <div class="section-head"><div><div class="kicker">Fiche de révision</div><h2>Relations fondamentales</h2></div><button class="ghost" id="backBtn">← Retour</button></div>
- <p class="muted">Les relations ci-dessous sont écrites dans les conventions usuelles. Vérifie toujours le repère, le point de réduction et les hypothèses du problème.</p>
- <div class="formula-grid">
-  <article class="formula"><h3>1. Varignon — champ des vitesses</h3><div class="math">V⃗(B) = V⃗(A) + Ω⃗ × AB⃗</div><p>Pour un solide indéformable. La projection des vitesses sur la droite AB est la même (équiprojectivité).</p></article>
-  <article class="formula"><h3>2. Bour — dérivée dans un repère mobile</h3><div class="math">(du⃗/dt)₀ = (du⃗/dt)₁ + Ω⃗₁/₀ × u⃗</div><p>Relie la dérivée d’un vecteur observée dans le repère fixe et dans le repère mobile.</p></article>
-  <article class="formula"><h3>3. Rivals — accélérations</h3><div class="math">a⃗(B) = a⃗(A) + α⃗ × AB⃗ + Ω⃗ × (Ω⃗ × AB⃗)</div><p>Relation des accélérations de deux points A et B d’un même solide indéformable. α⃗ = dΩ⃗/dt.</p></article>
-  <article class="formula"><h3>4. Huygens-Steiner</h3><div class="math">IΔ = IG + M d²</div><p>Pour deux axes parallèles, l’un passant par G, centre de masse. d est la distance entre les axes.</p></article>
-  <article class="formula"><h3>5. Guldin — 1er théorème</h3><div class="math">S = 2π d L</div><p>Aire de la surface de révolution engendrée par une courbe plane de longueur L dont le centre de gravité parcourt un cercle de rayon d.</p></article>
-  <article class="formula"><h3>6. Guldin — 2e théorème</h3><div class="math">V = 2π d A</div><p>Volume de révolution engendré par une surface plane d’aire A. Conditions usuelles : axe coplanaire, extérieur à la région génératrice.</p></article>
-  <article class="formula"><h3>7. Composition des vitesses</h3><div class="math">V⃗abs = V⃗rel + V⃗entr</div><p>La vitesse de Coriolis n’est pas un terme de la composition des vitesses.</p></article>
-  <article class="formula"><h3>8. Composition des accélérations</h3><div class="math">a⃗abs = a⃗rel + a⃗entr + a⃗Cor</div><p>a⃗Cor = 2 Ω⃗ × V⃗rel. Attention : le terme de Coriolis apparaît pour un mouvement relatif dans un repère en rotation.</p></article>
-  <article class="formula"><h3>9. Torseur cinématique</h3><div class="math">{V(S/R)}A = { Ω⃗ ; V⃗(A) }</div><p>La résultante est le vecteur rotation Ω⃗ ; le moment au point A est la vitesse du point A.</p></article>
-  <article class="formula"><h3>10. Roulement sans glissement</h3><div class="math">V⃗(contact, solide/support) = 0⃗</div><p>La vitesse relative du point de contact est nulle par rapport au support au point de contact instantané.</p></article>
- </div>
- <div class="signature" style="text-align:right;margin-top:22px">Castro4v</div>
-</section>
-</main>
-<footer>Conçu pour réviser la mécanique du solide · <b>Castro4v</b></footer>
+:root{--navy:#071426;--blue:#176fe5;--ink:#101827;--muted:#64748b;--line:#dce6f2;--good:#087f5b;--bad:#bf3548}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 6% 3%,#d9eaff,transparent 28%),radial-gradient(circle at 96% 80%,#e0edff,transparent 29%),#f5f8fd;color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}header{padding:17px 4vw;display:flex;justify-content:space-between;align-items:center}.logo{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:.7px}.mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#071426,#177cf3);display:grid;place-items:center;color:white;box-shadow:0 9px 22px #126fe555}.sig{font-weight:950;color:#1768d5;letter-spacing:1.5px;font-size:.82rem}main{width:min(1050px,calc(100% - 28px));margin:20px auto 60px}.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#061324,#0c2748 57%,#105eb7);color:white;border-radius:28px;padding:clamp(25px,5vw,56px);box-shadow:0 25px 65px #0b326033}.hero:before{content:"";position:absolute;width:330px;height:330px;right:-70px;top:-145px;border:1px solid #ffffff2b;border-radius:50%;transform:rotateX(60deg) rotateZ(28deg);box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff06}.eyebrow,.kicker{font-size:.73rem;letter-spacing:2px;text-transform:uppercase;font-weight:900;color:#73beff}h1{font-size:clamp(2rem,5vw,3.65rem);line-height:1.03;margin:13px 0;letter-spacing:-1.5px}.hero p{color:#d7e9ff;max-width:680px;line-height:1.7}.hero .sig{display:block;color:#a5d7ff;margin-top:22px}.panel{background:#ffffffdf;border:1px solid #e1eaf5;border-radius:22px;padding:clamp(18px,3vw,30px);margin-top:20px;box-shadow:0 14px 35px #102b4b0c;backdrop-filter:blur(12px)}h2{font-size:1.35rem;margin:0 0 8px}.muted{color:var(--muted);line-height:1.65}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}.chip{font-size:.8rem;background:#edf5ff;border:1px solid #d8eaff;color:#174b86;border-radius:999px;padding:7px 11px;font-weight:800}button{border:0;border-radius:13px;padding:13px 18px;font-weight:850;font-size:.93rem;cursor:pointer;transition:.17s}button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 20px #0c4a8b20}button:disabled{cursor:not-allowed;opacity:.42}button:focus-visible{outline:3px solid #75baff;outline-offset:3px}.primary{background:linear-gradient(110deg,#1268d5,#2494ff);color:white}.secondary{background:#edf4fc;color:#15365e;border:1px solid #d7e5f5}.ghost{background:transparent;color:#1768d5;border:1px solid #b8d7fb}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.hidden{display:none!important}.head,.qtop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.qtop{font-size:.88rem;color:#55708e;font-weight:850}.progress-wrap{height:8px;background:#e7eef7;border-radius:99px;overflow:hidden;margin:15px 0 10px}.progress{height:100%;width:0;background:linear-gradient(90deg,#1268d5,#55c5ff);transition:width .28s}.topicline{display:flex;justify-content:space-between;gap:10px;align-items:center}.topic{font-size:.76rem;color:#1768d5;text-transform:uppercase;letter-spacing:1.6px;font-weight:950}.level{font-size:.73rem;background:#102b4b;color:white;border-radius:999px;padding:6px 10px;font-weight:850}.question{font-size:clamp(1.15rem,2.8vw,1.52rem);line-height:1.55;margin:22px 0;min-height:112px;color:#111e31}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{background:white;border:1.5px solid #d7e4f2;padding:17px;border-radius:15px;text-align:left;color:#15263b}.answer.selected{border-color:#1677ff;background:#edf6ff;box-shadow:0 0 0 3px #1677ff18}.answer strong{display:block;font-size:1.05rem;margin-bottom:4px}.answer small{color:#71839a}.nav{display:flex;justify-content:space-between;gap:12px;margin-top:23px}.nav .right{display:flex;gap:9px}.mini{font-size:.8rem;color:#71839a;margin-top:14px}.sigend{text-align:right;margin-top:17px}.score{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:950;letter-spacing:-3px;color:#0b3260}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{background:#f1f6fc;border:1px solid var(--line);border-radius:14px;padding:13px}.stat b{display:block;font-size:1.45rem;color:#123d70}.stat span{font-size:.79rem;color:#65788f}.reviews{display:grid;gap:12px;margin-top:18px}.review{border:1px solid var(--line);border-radius:16px;padding:17px;background:white}.review.good{border-left:5px solid var(--good)}.review.bad{border-left:5px solid var(--bad)}.review h3{font-size:.98rem;margin:0 0 10px;line-height:1.5}.tag{font-size:.74rem;font-weight:900;border-radius:99px;padding:5px 9px;display:inline-block;margin:0 5px 8px 0}.tag.good{background:#e4f7ef;color:#087f5b}.tag.bad{background:#fff0f1;color:#b42335}.tag.neutral{background:#edf4fc;color:#315578}.explain{color:#42556d;line-height:1.65;margin:8px 0 0}.formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.formula{background:white;border:1px solid var(--line);border-radius:16px;padding:16px}.formula h3{margin:0 0 9px;font-size:1rem;color:#123c70}.math{font-family:Georgia,serif;font-size:1.08rem;color:#071426;background:#f0f6ff;padding:11px;border-radius:10px;overflow-wrap:anywhere}.formula p{font-size:.87rem;color:#5b6c80;line-height:1.55;margin:10px 0 0}footer{text-align:center;color:#71839a;padding:25px;font-size:.84rem}footer b{color:#1768d5;letter-spacing:1.4px}@media(max-width:650px){.answers,.formula-grid{grid-template-columns:1fr}.nav button{flex:1}.nav .right{flex:1}.nav .right button{flex:1}.hero{border-radius:20px}}@media(prefers-reduced-motion:no-preference){.hero{animation:floatin .65s ease both}.panel{animation:rise .45s ease both}@keyframes floatin{from{opacity:0;transform:perspective(900px) rotateX(7deg) translateY(17px)}to{opacity:1;transform:perspective(900px) rotateX(0) translateY(0)}}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}}
+</style></head><body>
+<header><div class="logo"><span class="mark">C4</span><span>CASTRO4V <span style="color:#176fe5">/ MASTERCLASS</span></span></div><div class="sig">Castro4v</div></header>
+<main><section class="hero"><div class="eyebrow">Banque procédurale · Niveau avancé</div><h1>Comprendre les lois.<br>Maîtriser le solide.</h1><p>Des affirmations à pièges, des changements de repère, des conséquences à déduire et des conditions d’application à vérifier. Chaque tentative propose 40 questions et une correction raisonnée.</p><span class="sig">SIGNATURE — Castro4v</span></section>
+<section id="home" class="panel"><div class="head"><div><div class="kicker">Mode examen / entraînement</div><h2>Une nouvelle série de 40 questions</h2></div><span class="chip">Tentatives illimitées</span></div><p class="muted">Le générateur construit une sélection différente à chaque lancement à partir de familles de questions et de paramètres variables. Les questions portent sur les hypothèses, les signes, les conséquences mathématiques et les limites d’application des théorèmes.</p><div class="chips"><span class="chip">Raisonnement cinématique</span><span class="chip">Torseurs & équiprojectivité</span><span class="chip">Bour / Rivals / Coriolis</span><span class="chip">Inertie & Huygens-Steiner</span><span class="chip">Guldin</span><span class="chip">Repères mobiles</span></div><div class="row"><button class="primary" id="startBtn">Démarrer 40 questions →</button><button class="secondary" id="formulaBtn">Fiche des relations</button></div><p class="mini">Aucune limite de tentatives. Les questions et les valeurs sont remélangées et régénérées à chaque session. Les réponses ne sont révélées qu'après validation.</p></section>
+<section id="quiz" class="panel hidden"><div class="qtop"><span id="qCount">Question 1 / 40</span><span id="answered">0 / 40 répondues</span></div><div class="progress-wrap"><div class="progress" id="progress"></div></div><div class="topicline"><span class="topic" id="topic">Cinématique</span><span class="level">NIVEAU AVANCÉ</span></div><div class="question" id="questionText"></div><div class="answers"><button class="answer" id="trueBtn"><strong>VRAI</strong><small>L’affirmation est correcte dans les hypothèses indiquées.</small></button><button class="answer" id="falseBtn"><strong>FAUX</strong><small>Une condition ou une conséquence est incorrecte.</small></button></div><div class="nav"><button class="secondary" id="prevBtn">← Précédent</button><div class="right"><button class="ghost" id="finishBtn">Terminer</button><button class="primary" id="nextBtn">Suivant →</button></div></div><div class="mini">Raccourcis : V = Vrai · F = Faux · ← / → pour naviguer. Tu peux modifier tes réponses avant de terminer.</div><div class="sig sigend">Castro4v</div></section>
+<section id="result" class="panel hidden"><div class="kicker">Bilan de la tentative</div><h2>Correction et analyse</h2><div class="score" id="score">0 / 40</div><p class="muted" id="feedback"></p><div class="stats"><div class="stat"><b id="correctCount">0</b><span>Réponses justes</span></div><div class="stat"><b id="wrongCount">0</b><span>Erreurs</span></div><div class="stat"><b id="percent">0%</b><span>Réussite</span></div></div><div class="row"><button class="primary" id="againBtn">Nouvelle tentative ↻</button><button class="secondary" id="homeBtn">Accueil</button><button class="ghost" id="resultFormulaBtn">Fiche de cours</button></div><h2 style="margin-top:28px">Correction question par question</h2><div class="reviews" id="reviewList"></div><div class="sig sigend">Castro4v</div></section>
+<section id="formulas" class="panel hidden"><div class="head"><div><div class="kicker">Fiche de cours express</div><h2>Relations et conditions d’application</h2></div><button class="ghost" id="backBtn">← Retour</button></div><p class="muted">Les signes dépendent des conventions de repères. Les formules sont données dans les conventions usuelles ; identifie toujours le repère, le point de réduction et les hypothèses avant de les appliquer.</p><div class="formula-grid">
+<article class="formula"><h3>1. Varignon — distribution des vitesses</h3><div class="math">V⃗(B/R)=V⃗(A/R)+Ω⃗(S/R)×AB⃗</div><p>Solide indéformable. En projetant sur AB⃗ : [V⃗(B)-V⃗(A)]·AB⃗=0. L'équiprojectivité porte sur la droite AB.</p></article>
+<article class="formula"><h3>2. Bour — dérivation dans un repère mobile</h3><div class="math">(d u⃗/dt)R₀=(d u⃗/dt)R₁+Ω⃗(R₁/R₀)×u⃗</div><p>Pour un vecteur quelconque. Si u⃗ est fixe dans R₁, sa dérivée dans R₀ vaut Ω⃗×u⃗.</p></article>
+<article class="formula"><h3>3. Rivals — distribution des accélérations</h3><div class="math">a⃗(B)=a⃗(A)+α⃗×AB⃗+Ω⃗×(Ω⃗×AB⃗)</div><p>A et B appartiennent au même solide indéformable. Le dernier terme est centripète.</p></article>
+<article class="formula"><h3>4. Composition des vitesses</h3><div class="math">V⃗abs=V⃗rel+V⃗entr</div><p>La vitesse de Coriolis n'est pas un terme de la composition des vitesses.</p></article>
+<article class="formula"><h3>5. Composition des accélérations</h3><div class="math">a⃗abs=a⃗rel+a⃗entr+2Ω⃗×V⃗rel</div><p>Le terme 2Ω⃗×V⃗rel est l'accélération de Coriolis. Il s'annule notamment si Ω⃗=0⃗ ou V⃗rel=0⃗.</p></article>
+<article class="formula"><h3>6. Accélération d'entraînement</h3><div class="math">a⃗entr=a⃗O+α⃗×OM⃗+Ω⃗×(Ω⃗×OM⃗)</div><p>O est un point lié au repère mobile. La formule décrit l'accélération d'entraînement du point géométrique coïncidant avec M.</p></article>
+<article class="formula"><h3>7. Huygens-Steiner</h3><div class="math">IΔ=IG+M d²</div><p>Deux axes parallèles : l'un passant par le centre de masse G et l'autre Δ, séparés par d.</p></article>
+<article class="formula"><h3>8. Guldin — premier théorème</h3><div class="math">S=2π d L</div><p>Une courbe plane de longueur L engendre une surface de révolution ; d est la distance de son centre de gravité à l'axe, sous les conditions usuelles.</p></article>
+<article class="formula"><h3>9. Guldin — deuxième théorème</h3><div class="math">V=2π d A</div><p>Une région plane d'aire A engendre un volume de révolution. Distinguer L (longueur) et A (aire).</p></article>
+<article class="formula"><h3>10. Torseur cinématique</h3><div class="math">{V(S/R)}A = { Ω⃗ ; V⃗(A/R) }</div><p>Résultante : vecteur rotation Ω⃗. Moment au point A : vitesse du point A. Le changement de point modifie le moment, pas la résultante.</p></article>
+<article class="formula"><h3>11. Torseur couple</h3><div class="math">R⃗=0⃗ ⇒ M⃗A=M⃗B</div><p>Le moment est indépendant du point de réduction. L'axe central d'un couple n'est pas défini de façon unique comme pour un glisseur.</p></article>
+<article class="formula"><h3>12. Invariant scalaire d'un torseur</h3><div class="math">I=R⃗·M⃗A</div><p>Cette quantité est indépendante du point de réduction. Pour un glisseur non nul, elle est nulle.</p></article>
+<article class="formula"><h3>13. Matrice d'inertie</h3><div class="math">[I] = matrice symétrique</div><p>Les moments d'inertie sont non négatifs. Dans une base principale, la matrice est diagonale. Ses composantes dépendent de la base.</p></article>
+<article class="formula"><h3>14. Axes principaux d'inertie</h3><div class="math">[I]u⃗=λu⃗</div><p>Les directions principales sont des vecteurs propres du tenseur d'inertie ; les moments principaux sont ses valeurs propres.</p></article>
+<article class="formula"><h3>15. Accélération intrinsèque</h3><div class="math">a⃗=(dv/dt)t⃗+(v²/ρ)n⃗</div><p>n⃗ pointe vers le centre de courbure et ρ est le rayon de courbure. Une vitesse constante n'annule pas l'accélération normale.</p></article>
+<article class="formula"><h3>16. Roulement sans glissement</h3><div class="math">V⃗(I,S₁/S₂)=0⃗</div><p>La vitesse relative du point de contact est nulle dans le cas du roulement sans glissement.</p></article>
+</div><div class="sig sigend">Castro4v</div></section></main><footer>Entraînement avancé en mécanique du solide · <b>Castro4v</b></footer>
 <script>
-const bank = [
-{t:"Cinématique",q:"Pour un solide en translation pure, tous les points ont le même vecteur vitesse à un instant donné.",a:true,e:"En translation, Ω⃗ = 0⃗. La relation de Varignon donne V⃗(B) = V⃗(A)."},
-{t:"Cinématique",q:"Dans un mouvement de rotation pure autour d’un axe fixe, la vitesse des points situés sur cet axe est nulle.",a:true,e:"Pour un point de l’axe, le vecteur position par rapport à l’axe est nul ; sa vitesse de rotation est donc nulle."},
-{t:"Cinématique",q:"La cinématique étudie les mouvements sans rechercher les causes qui les produisent.",a:true,e:"C’est la dynamique qui relie le mouvement aux forces et aux moments."},
-{t:"Cinématique",q:"Dans un solide indéformable, la distance entre deux points matériels peut varier au cours du temps.",a:false,e:"La distance entre deux points quelconques d’un solide indéformable reste constante."},
-{t:"Cinématique",q:"Pour un solide en translation, les trajectoires de tous les points sont nécessairement des cercles.",a:false,e:"En translation, les trajectoires sont identiques à un décalage près ; elles peuvent être rectilignes ou curvilignes."},
-{t:"Cinématique",q:"Le vecteur vitesse instantanée est tangent à la trajectoire au point considéré lorsqu’il est non nul.",a:true,e:"La vitesse indique la direction tangente à la trajectoire et le sens du mouvement."},
-{t:"Cinématique",q:"Un solide libre dans l’espace possède six degrés de liberté : trois translations et trois rotations.",a:true,e:"Sa configuration nécessite trois coordonnées de position et trois paramètres d’orientation."},
-{t:"Cinématique",q:"Deux points distincts d’un solide peuvent avoir des vitesses différentes même en translation pure.",a:false,e:"En translation pure, les vitesses de tous les points sont égales à chaque instant."},
-{t:"Cinématique",q:"Le roulement sans glissement sur un support fixe impose une vitesse relative nulle au point de contact.",a:true,e:"C’est la condition cinématique de non-glissement au contact."},
-{t:"Cinématique",q:"Un mouvement hélicoïdal peut associer une rotation autour d’un axe et une translation suivant ce même axe.",a:true,e:"C’est précisément la composition qui caractérise le mouvement hélicoïdal."},
-{t:"Torseurs & Varignon",q:"La relation de Varignon pour les vitesses d’un solide s’écrit V⃗(B)=V⃗(A)+Ω⃗×AB⃗.",a:true,e:"C’est la relation de distribution du champ des vitesses d’un solide indéformable."},
-{t:"Torseurs & Varignon",q:"La projection des vitesses de A et B sur la droite AB est identique pour un même solide.",a:true,e:"En prenant le produit scalaire de la relation de Varignon par AB⃗, le produit mixte est nul."},
-{t:"Torseurs & Varignon",q:"Dans le torseur cinématique, la résultante est la vitesse linéaire du point de réduction.",a:false,e:"La résultante est Ω⃗. Le moment au point A est V⃗(A)."},
-{t:"Torseurs & Varignon",q:"Le moment d’un torseur couple dépend du point auquel on réduit le torseur.",a:false,e:"Un couple a une résultante nulle ; son moment est indépendant du point de réduction."},
-{t:"Torseurs & Varignon",q:"Si Ω⃗=0⃗ pour un solide, alors son champ des vitesses est uniforme à cet instant.",a:true,e:"Varignon donne V⃗(B)=V⃗(A) lorsque Ω⃗=0⃗."},
-{t:"Torseurs & Varignon",q:"Le produit vectoriel Ω⃗×AB⃗ est toujours parallèle à Ω⃗.",a:false,e:"Le produit vectoriel est perpendiculaire à Ω⃗ et à AB⃗ (sauf cas nul)."},
-{t:"Torseurs & Varignon",q:"Deux points d’un solide ayant la même vitesse à un instant donné impliquent nécessairement Ω⃗=0⃗.",a:false,e:"La relation impose seulement Ω⃗×AB⃗=0⃗ : Ω⃗ peut être parallèle à AB⃗."},
-{t:"Torseurs & Varignon",q:"L’équiprojectivité des vitesses est une propriété du champ des vitesses d’un solide indéformable.",a:true,e:"Les projections des vitesses sur la droite joignant les deux points sont égales."},
-{t:"Bour & Rivals",q:"La formule de Bour fait intervenir le produit vectoriel de la vitesse de rotation du repère mobile avec le vecteur dérivé.",a:true,e:"(du⃗/dt)₀=(du⃗/dt)₁+Ω⃗₁/₀×u⃗."},
-{t:"Bour & Rivals",q:"La formule de Bour s’applique à la dérivation d’un vecteur observé dans deux repères en mouvement relatif.",a:true,e:"Elle relie les dérivées dans le repère fixe et dans le repère mobile."},
-{t:"Bour & Rivals",q:"L’accélération de Coriolis intervient dans la composition des vitesses.",a:false,e:"Elle intervient dans la composition des accélérations, pas dans celle des vitesses."},
-{t:"Bour & Rivals",q:"L’accélération de Coriolis vaut 2 Ω⃗×V⃗rel dans la convention usuelle.",a:true,e:"C’est la formule de l’accélération de Coriolis pour un repère mobile en rotation."},
-{t:"Bour & Rivals",q:"La relation de Rivals entre deux points d’un solide comprend une accélération tangentielle et une accélération normale relatives.",a:true,e:"Elle contient α⃗×AB⃗ (terme tangentiel) et Ω⃗×(Ω⃗×AB⃗) (terme normal/centripète)."},
-{t:"Bour & Rivals",q:"Dans la relation de Rivals, le terme Ω⃗×(Ω⃗×AB⃗) est nul pour tout mouvement de rotation.",a:false,e:"Il est généralement non nul ; il s’annule seulement dans des cas particuliers, par exemple si AB⃗ est parallèle à Ω⃗."},
-{t:"Bour & Rivals",q:"Si la vitesse angulaire est constante en direction et en norme dans un repère fixe, l’accélération angulaire est nulle.",a:true,e:"Dans ce cas α⃗=dΩ⃗/dt=0⃗."},
-{t:"Bour & Rivals",q:"La formule de Bour et la relation de Rivals désignent exactement la même relation.",a:false,e:"Bour concerne la dérivation d’un vecteur dans un repère mobile ; Rivals donne la distribution des accélérations entre points d’un solide."},
-{t:"Inertie & Huygens",q:"Le théorème de Huygens-Steiner permet de relier les moments d’inertie autour de deux axes parallèles.",a:true,e:"IΔ=IG+Md², où l’axe passant par G est parallèle à Δ."},
-{t:"Inertie & Huygens",q:"Dans IΔ=IG+Md², d représente la distance entre les deux axes parallèles.",a:true,e:"d est la distance géométrique entre l’axe Δ et l’axe parallèle passant par le centre de masse G."},
-{t:"Inertie & Huygens",q:"Le théorème de Huygens-Steiner s’applique directement à deux axes perpendiculaires quelconques.",a:false,e:"La formule usuelle concerne deux axes parallèles, l’un passant par le centre de masse."},
-{t:"Inertie & Huygens",q:"Le moment d’inertie dépend de la répartition de la masse par rapport à l’axe considéré.",a:true,e:"Les éléments de masse éloignés de l’axe contribuent davantage, avec le carré de leur distance."},
-{t:"Inertie & Huygens",q:"La matrice d’inertie d’un solide a les mêmes composantes dans toutes les bases.",a:false,e:"Le tenseur représente la même propriété physique, mais sa matrice change lors d’un changement de base."},
-{t:"Inertie & Huygens",q:"Dans une base principale d’inertie, les produits d’inertie sont nuls.",a:true,e:"La matrice d’inertie est diagonale dans une base principale."},
-{t:"Inertie & Huygens",q:"Un plan de symétrie du solide passant par G peut aider à déterminer des produits d’inertie nuls.",a:true,e:"Dans une base adaptée aux plans de symétrie, certains produits d’inertie s’annulent."},
-{t:"Inertie & Huygens",q:"Le centre de masse doit toujours se trouver à l’intérieur de la matière du solide.",a:false,e:"Il peut être situé dans une cavité ou à l’extérieur de la matière, par exemple pour une forme en croissant."},
-{t:"Inertie & Huygens",q:"Pour un solide homogène, la masse volumique est uniforme dans tout son volume.",a:true,e:"C’est la définition d’un solide homogène."},
-{t:"Inertie & Huygens",q:"Un solide indéformable est nécessairement homogène.",a:false,e:"Indéformable décrit la conservation des distances ; homogène décrit la répartition uniforme de masse."},
-{t:"Guldin",q:"Le premier théorème de Guldin relie l’aire d’une surface de révolution à la longueur de la courbe génératrice.",a:true,e:"S=2πdL, sous les conditions usuelles d’application."},
-{t:"Guldin",q:"Le deuxième théorème de Guldin permet de calculer le volume d’un solide de révolution à partir de l’aire génératrice.",a:true,e:"V=2πdA, où A est l’aire de la surface plane génératrice."},
-{t:"Guldin",q:"Dans les théorèmes de Guldin, d est la distance du centre de gravité de la génératrice à l’axe de rotation.",a:true,e:"Le centre de gravité parcourt un cercle de circonférence 2πd."},
-{t:"Guldin",q:"Le premier théorème de Guldin s’écrit V=2πdA.",a:false,e:"Cette formule correspond au deuxième théorème. Le premier donne S=2πdL."},
-{t:"Guldin",q:"Le deuxième théorème de Guldin s’écrit V=2πdA.",a:true,e:"Le volume est le produit de l’aire génératrice par la distance parcourue par son centre de gravité."},
-{t:"Guldin",q:"On peut appliquer sans précaution les théorèmes de Guldin lorsque l’axe traverse la région génératrice.",a:false,e:"Les conditions usuelles exigent que l’axe soit extérieur à la courbe ou à la région génératrice, afin d’éviter les recouvrements et les cas particuliers."},
-{t:"Guldin",q:"Si la courbe génératrice est plus longue, à distance d identique, l’aire de révolution donnée par Guldin augmente.",a:true,e:"La formule S=2πdL montre que l’aire est proportionnelle à L."},
-{t:"Composition des mouvements",q:"La vitesse absolue est la somme de la vitesse relative et de la vitesse d’entraînement.",a:true,e:"C’est la loi de composition des vitesses : V⃗abs=V⃗rel+V⃗entr."},
-{t:"Composition des mouvements",q:"L’accélération absolue est toujours égale à la somme des seules accélérations relative et d’entraînement.",a:false,e:"Il faut ajouter l’accélération de Coriolis lorsque le repère mobile tourne et que le point a une vitesse relative."},
-{t:"Composition des mouvements",q:"Si le repère mobile est en translation pure par rapport au repère fixe, son vecteur rotation est nul.",a:true,e:"Une translation pure ne comporte pas de rotation du repère."},
-{t:"Composition des mouvements",q:"La vitesse de Coriolis est un terme qui s’ajoute à la vitesse relative pour obtenir la vitesse absolue.",a:false,e:"Il n’existe pas de terme de vitesse de Coriolis dans la formule de composition des vitesses."},
-{t:"Composition des mouvements",q:"La vitesse relative dépend du repère dans lequel le mouvement relatif est observé.",a:true,e:"La notion de mouvement relatif est toujours définie par rapport à un repère donné."}
+"use strict";
+const $=id=>document.getElementById(id),rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[rand(0,a.length-1)];
+const shuffle=a=>{let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b};
+const item=(t,q,a,e)=>({t,q,a,e});
+function buildPool(){
+let p=[
+item("Varignon / équiprojectivité","Pour deux points A et B d'un même solide, la relation de Varignon implique que V⃗(B)-V⃗(A) est orthogonale à AB⃗.",true,"La différence vaut Ω⃗×AB⃗, donc elle est perpendiculaire à AB⃗."),
+item("Varignon / équiprojectivité","Si V⃗(A)=V⃗(B) pour deux points distincts d'un solide, on peut conclure que Ω⃗=0⃗.",false,"On obtient Ω⃗×AB⃗=0⃗ : Ω⃗ peut être parallèle à AB⃗, donc pas nécessairement nul."),
+item("Varignon / équiprojectivité","L'équiprojectivité affirme l'égalité des projections sur la droite joignant les deux points, et non l'égalité des vecteurs vitesses.",true,"Les composantes transversales des vitesses peuvent différer."),
+item("Varignon / équiprojectivité","La relation de Varignon permet de calculer V⃗(B) si V⃗(A), Ω⃗ et AB⃗ sont connus dans le même référentiel.",true,"V⃗(B)=V⃗(A)+Ω⃗×AB⃗."),
+item("Torseurs cinématiques","Le vecteur rotation Ω⃗ dépend du point de réduction du torseur cinématique.",false,"Ω⃗ est la résultante du torseur ; elle ne dépend pas du point de réduction."),
+item("Torseurs cinématiques","Dans le torseur cinématique réduit en A, la résultante est Ω⃗ et le moment est V⃗(A).",true,"C'est la convention de représentation du torseur cinématique."),
+item("Torseurs cinématiques","Si un solide possède un point de vitesse nulle à un instant, son mouvement instantané est nécessairement une rotation pure.",false,"Un mouvement hélicoïdal de pas non nul peut ne posséder aucun point de vitesse nulle ; il faut examiner le pas."),
+item("Torseurs cinématiques","Dans une rotation pure autour d'un axe fixe, les points de cet axe ont une vitesse nulle.",true,"Le bras de levier par rapport à l'axe est nul."),
+item("Torseurs cinématiques","Dans un mouvement hélicoïdal de pas non nul, les points de l'axe ont une vitesse nulle.",false,"Ils ont une vitesse axiale non nulle, proportionnelle au pas."),
+item("Torseurs cinématiques","L'axe central d'un torseur cinématique de résultante non nulle contient les points où la vitesse est colinéaire à Ω⃗.",true,"C'est la définition de l'axe central cinématique."),
+item("Rivals / accélérations","La relation des accélérations d'un solide comporte α⃗×AB⃗ et Ω⃗×(Ω⃗×AB⃗).",true,"Ce sont respectivement le terme lié à l'accélération angulaire et le terme centripète."),
+item("Rivals / accélérations","Le terme Ω⃗×(Ω⃗×AB⃗) est dirigé vers l'extérieur de l'axe de rotation.",false,"Il est centripète, donc dirigé vers l'axe pour une rotation autour d'un axe fixe."),
+item("Rivals / accélérations","Si Ω⃗=0⃗ à un instant, le terme centripète de Rivals est nul, même si α⃗ peut être non nul.",true,"Le terme centripète contient deux facteurs Ω⃗ ; le terme α⃗×AB⃗ peut subsister."),
+item("Rivals / accélérations","Si α⃗=0⃗, les accélérations de tous les points d'un solide sont nécessairement identiques.",false,"Le terme Ω⃗×(Ω⃗×AB⃗) peut rester non nul."),
+item("Rivals / accélérations","Le champ des accélérations est toujours équiprojectif sur AB, comme le champ des vitesses.",false,"La projection de la différence d'accélérations sur AB vaut généralement −|Ω⃗×AB⃗|²."),
+item("Rivals / accélérations","En rotation à vitesse angulaire constante autour d'un axe fixe, un point hors de l'axe peut avoir une accélération non nulle.",true,"L'accélération centripète subsiste même lorsque α⃗=0⃗."),
+item("Bour / dérivation mobile","Si un vecteur est constant dans un repère mobile tournant, sa dérivée dans le repère fixe peut être non nulle.",true,"Si la dérivée relative est nulle, la dérivée fixe vaut Ω⃗×u⃗."),
+item("Bour / dérivation mobile","Si u⃗ est fixe dans le repère mobile, alors sa dérivée absolue vaut −Ω⃗×u⃗ avec la convention usuelle de Bour.",false,"Avec la convention (du/dt)fixe=(du/dt)mobile+Ω⃗×u⃗, elle vaut +Ω⃗×u⃗."),
+item("Bour / dérivation mobile","Si Ω⃗ est parallèle à u⃗ et si u⃗ est constant dans le repère mobile, sa dérivée absolue est nulle.",true,"Le produit vectoriel Ω⃗×u⃗ s'annule."),
+item("Composition des mouvements","La vitesse absolue est la somme de la vitesse relative et de la vitesse d'entraînement ; aucun terme de Coriolis n'y figure.",true,"a⃗Cor intervient dans la composition des accélérations."),
+item("Composition des mouvements","L'accélération de Coriolis peut être non nulle même lorsque l'accélération relative est nulle à l'instant considéré.",true,"Elle dépend de Ω⃗ et de V⃗rel, pas de a⃗rel."),
+item("Composition des mouvements","Une vitesse relative nulle implique une accélération de Coriolis nulle à cet instant.",true,"a⃗Cor=2Ω⃗×V⃗rel."),
+item("Composition des mouvements","Un repère mobile en translation pure peut produire une accélération de Coriolis non nulle.",false,"En translation pure, Ω⃗=0⃗."),
+item("Composition des mouvements","Une vitesse angulaire constante en norme garantit que l'accélération d'entraînement est nulle.",false,"La direction de Ω⃗ peut varier et le terme centripète peut subsister."),
+item("Composition des mouvements","Si Ω⃗=0⃗ mais que l'origine du repère mobile accélère, l'accélération d'entraînement peut être non nulle.",true,"Elle contient l'accélération de l'origine."),
+item("Huygens-Steiner","Huygens-Steiner relie les moments d'inertie autour de deux axes parallèles, dont l'un passe par G.",true,"IΔ=IG+Md²."),
+item("Huygens-Steiner","À masse et axe passant par G fixés, doubler la distance d entre axes multiplie par quatre le terme Md².",true,"Le terme est quadratique en d."),
+item("Huygens-Steiner","Le moment d'inertie autour de l'axe passant par G est toujours supérieur à celui autour de l'axe parallèle décalé.",false,"IΔ=IG+Md² : l'axe décalé possède un moment supérieur ou égal."),
+item("Huygens-Steiner","La formule IΔ=IG+Md² s'applique sans adaptation à deux axes non parallèles quelconques.",false,"La formule usuelle exige des axes parallèles."),
+item("Inertie / symétrie","Dans une base principale d'inertie, la matrice d'inertie est diagonale.",true,"Les axes principaux sont les directions propres du tenseur."),
+item("Inertie / symétrie","Un plan de symétrie annule tous les produits d'inertie dans n'importe quelle base.",false,"Il annule les produits concernés dans une base adaptée au plan et à sa normale."),
+item("Inertie / symétrie","Les moments d'inertie massiques autour d'axes réels sont non négatifs.",true,"Ils intègrent une distance au carré pondérée par la masse."),
+item("Inertie / symétrie","Un produit d'inertie peut être positif, négatif ou nul.",true,"Son signe dépend de la répartition et de la convention choisie."),
+item("Inertie / symétrie","Les composantes de la matrice d'inertie restent identiques après une rotation de la base.",false,"Le tenseur physique est invariant, pas la matrice de ses composantes."),
+item("Inertie / symétrie","Les valeurs propres de la matrice d'inertie sont les moments principaux.",true,"Les vecteurs propres donnent les directions principales."),
+item("Centre de masse","Pour un solide homogène, le centre de masse coïncide avec le centroïde géométrique du volume.",true,"La densité uniforme fait coïncider barycentre massique et centroïde."),
+item("Centre de masse","Le centre de masse d'un ensemble matériel doit toujours appartenir à sa matière.",false,"Il peut se trouver dans une cavité ou hors de la matière."),
+item("Guldin","Le premier théorème de Guldin utilise la longueur L de la courbe génératrice.",true,"S=2πdL."),
+item("Guldin","Le deuxième théorème de Guldin utilise l'aire A de la région génératrice pour obtenir le volume.",true,"V=2πdA."),
+item("Guldin","Le facteur 2πd représente le périmètre du cercle parcouru par le centre de gravité.",true,"Le centre de gravité décrit un cercle de rayon d."),
+item("Guldin","Le premier théorème de Guldin donne directement le volume du solide de révolution.",false,"Il donne l'aire de la surface ; le deuxième donne le volume."),
+item("Guldin","Les conditions usuelles de Guldin imposent de vérifier que l'axe ne coupe pas la génératrice ou la région génératrice.",true,"Il faut éviter les intersections et recouvrements qui invalident l'application simple du théorème."),
+item("Torseurs / glisseurs","Pour un glisseur non nul, l'invariant scalaire R⃗·M⃗A est nul.",true,"C'est une caractéristique du glisseur."),
+item("Torseurs / glisseurs","Pour un torseur couple, R⃗=0⃗ et le moment est identique en tout point.",true,"Le transport du moment ne change rien lorsque la résultante est nulle."),
+item("Torseurs / glisseurs","Le moment d'un couple non nul peut être annulé en choisissant un point de réduction particulier.",false,"Le moment d'un couple est indépendant du point."),
+item("Torseurs / glisseurs","L'invariant scalaire R⃗·M⃗A est indépendant du point de réduction.",true,"Sa valeur reste constante lors du transport du torseur."),
+item("Degrés de liberté","Un solide libre dans l'espace nécessite trois paramètres de position et trois paramètres d'orientation.",true,"Il possède six degrés de liberté."),
+item("Degrés de liberté","La position de deux points distincts d'un solide suffit toujours à fixer son orientation dans l'espace.",false,"Une rotation autour de la droite reliant ces deux points reste possible."),
+item("Degrés de liberté","Trois points non alignés d'un solide suffisent à déterminer sa pose si leurs positions sont connues dans le référentiel.",true,"Le triangle matériel formé par ces points fixe la position et l'orientation."),
+item("Trajectoires / accélération","Une accélération tangentielle nulle implique que le vecteur accélération total est nul.",false,"L'accélération normale v²/ρ peut subsister."),
+item("Trajectoires / accélération","À vitesse scalaire constante sur une trajectoire courbe, l'accélération est généralement normale à la trajectoire.",true,"La composante tangentielle est nulle mais la composante normale peut exister.")
 ];
-let quiz=[],answers=[],index=0;
-const $=id=>document.getElementById(id);
+for(let i=0;i<9;i++){let d=rand(2,7),m=rand(2,9),base=rand(3,12),value=base+m*d*d,alter=pick([true,false]),shown=alter?value:value+rand(1,5)*m;p.push(item("Huygens-Steiner / application",`Un solide de masse ${m} kg a IG=${base} kg·m². Un axe parallèle est distant de ${d} m. On affirme que IΔ=${shown} kg·m².`,shown===value,`IΔ=IG+Md²=${base}+${m}×${d}²=${value} kg·m². L'affirmation est ${shown===value?"vraie":"fausse"}.`));}
+for(let i=0;i<8;i++){let w=rand(2,8),v=rand(1,6),value=2*w*v,shown=pick([value,value+rand(1,5)]);p.push(item("Coriolis / application",`|Ω⃗|=${w} rad/s et |V⃗rel|=${v} m/s, avec Ω⃗ perpendiculaire à V⃗rel. On affirme que |a⃗Cor|=${shown} m/s².`,shown===value,`|a⃗Cor|=2|Ω⃗×V⃗rel|=2×${w}×${v}=${value} m/s². L'affirmation est ${shown===value?"vraie":"fausse"}.`));}
+for(let i=0;i<8;i++){let L=rand(2,12),d=rand(1,5),value=2*Math.PI*d*L,shown=pick([value,value+rand(1,9)]);p.push(item("Guldin / application",`Une courbe de longueur ${L} m tourne autour d'un axe à distance d=${d} m de son centre de gravité. On affirme que l'aire de révolution est ${shown.toFixed(2)} m².`,Math.abs(shown-value)<.001,`S=2πdL=2π×${d}×${L}=${value.toFixed(2)} m². L'affirmation est ${Math.abs(shown-value)<.001?"vraie":"fausse"}.`));}
+for(let i=0;i<8;i++){let a=rand(1,7),b=rand(2,8),truth=pick([true,false]);p.push(item("Algèbre vectorielle / application",truth?`Deux vecteurs orthogonaux ont pour normes ${a} et ${b}. La norme de leur produit vectoriel vaut ${a*b}.`:`Deux vecteurs orthogonaux ont pour normes ${a} et ${b}. La norme de leur produit vectoriel vaut ${a+b}.`,truth,`|u⃗×v⃗|=|u⃗||v⃗|sinθ. Pour θ=90°, la norme vaut ${a}×${b}=${a*b}.`));}
+for(let i=0;i<8;i++){let w=rand(2,6),r=rand(2,5),value=w*w*r,shown=pick([value,value+rand(1,6)]);p.push(item("Rivals / application",`Un point tourne autour d'un axe fixe avec ω=${w} rad/s et se trouve à r=${r} m de l'axe. On affirme que son accélération normale vaut ${shown} m/s².`,shown===value,`aₙ=ω²r=${w}²×${r}=${value} m/s², dirigée vers l'axe. L'affirmation est ${shown===value?"vraie":"fausse"}.`));}
+return p;
+}
+let quiz=[],answers=[],index=0,attempt=0;
 function show(id){["home","quiz","result","formulas"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
-function shuffle(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function startQuiz(){quiz=shuffle(bank).slice(0,10);answers=Array(quiz.length).fill(null);index=0;show("quiz");renderQuestion();}
-function renderQuestion(){
- const q=quiz[index];$("qCount").textContent=`Question ${index+1} / ${quiz.length}`;$("answered").textContent=`${answers.filter(x=>x!==null).length} réponse(s) donnée(s)`;$("progress").style.width=`${(index/quiz.length)*100}%`;$("topic").textContent=q.t;$("questionText").textContent=q.q;
- $("trueBtn").classList.toggle("selected",answers[index]===true);$("falseBtn").classList.toggle("selected",answers[index]===false);
- $("prevBtn").disabled=index===0;$("prevBtn").style.opacity=index===0?".45":"1";
- $("nextBtn").textContent=index===quiz.length-1?"Terminer et corriger ✓":"Suivant →";
-}
-function choose(v){answers[index]=v;renderQuestion();}
-function next(){if(index<quiz.length-1){index++;renderQuestion();}else{finish();}}
-function previous(){if(index>0){index--;renderQuestion();}}
-function finish(){
- const unanswered=answers.filter(x=>x===null).length;
- if(unanswered){if(!confirm(`Il reste ${unanswered} question(s) sans réponse. Les compter comme incorrectes et afficher la correction ?`))return;}
- let score=0;quiz.forEach((q,i)=>{if(answers[i]===q.a)score++;});
- $("score").textContent=`${score} / ${quiz.length}`;
- $("feedback").textContent=score===10?"Excellent ! Toutes les réponses sont correctes.":score>=8?"Très bon travail. Revois les quelques pièges ci-dessous.":score>=5?"Bon effort : relis les explications et retente un nouveau QCM.":"Continue à t’entraîner : les corrections détaillées vont t’aider à consolider les bases.";
- $("reviewList").innerHTML=quiz.map((q,i)=>{const ok=answers[i]===q.a;const user=answers[i]===null?"Sans réponse":answers[i]?"Vrai":"Faux";return `<article class="review ${ok?"correct":"wrong"}"><h3>${i+1}. ${escapeHtml(q.q)}</h3><span class="tag ${ok?"good":"bad"}">${ok?"Correct":"À revoir"}</span><span class="tag neutral">Ta réponse : ${user}</span><span class="tag neutral">Bonne réponse : ${q.a?"Vrai":"Faux"}</span><p class="explain">${escapeHtml(q.e)}</p></article>`}).join("");
- $("progress").style.width="100%";show("result");
-}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-$("startBtn").onclick=startQuiz;$("againBtn").onclick=startQuiz;$("homeBtn").onclick=()=>show("home");$("formulaBtn").onclick=()=>show("formulas");$("resultFormulaBtn").onclick=()=>show("formulas");$("backBtn").onclick=()=>show(quiz.length?"result":"home");$("trueBtn").onclick=()=>choose(true);$("falseBtn").onclick=()=>choose(false);$("nextBtn").onclick=next;$("prevBtn").onclick=previous;
-document.addEventListener("keydown",e=>{if(!$("quiz").classList.contains("hidden")){if(e.key==="ArrowRight")next();if(e.key==="ArrowLeft")previous();if(e.key.toLowerCase()==="v")choose(true);if(e.key.toLowerCase()==="f")choose(false);}});
-</script>
-</body>
-</html>
+function startQuiz(){quiz=shuffle(buildPool()).slice(0,40);answers=Array(40).fill(null);index=0;attempt++;render();show("quiz");}
+function render(){let q=quiz[index];$("qCount").textContent=`Question ${index+1} / 40 · Tentative ${attempt}`;$("answered").textContent=`${answers.filter(x=>x!==null).length} / 40 répondues`;$("progress").style.width=`${answers.filter(x=>x!==null).length/40*100}%`;$("topic").textContent=q.t;$("questionText").textContent=q.q;$("trueBtn").classList.toggle("selected",answers[index]===true);$("falseBtn").classList.toggle("selected",answers[index]===false);$("prevBtn").disabled=index===0;$("nextBtn").textContent=index===39?"Voir la fin →":"Suivant →";}
+function choose(v){answers[index]=v;render();}
+function next(){if(index<39){index++;render();}else finish();}
+function prev(){if(index>0){index--;render();}}
+function finish(){let empty=answers.filter(x=>x===null).length;if(empty&&!confirm(`Il reste ${empty} question(s) sans réponse. Elles seront comptées comme incorrectes. Afficher la correction ?`))return;let score=quiz.reduce((s,q,i)=>s+(answers[i]===q.a?1:0),0);$("score").textContent=`${score} / 40`;$("correctCount").textContent=score;$("wrongCount").textContent=40-score;$("percent").textContent=`${Math.round(score/40*100)}%`;$("feedback").textContent=score>=36?"Excellent niveau : tes raisonnements sont solides. Continue à vérifier les hypothèses et les conventions de signe.":score>=30?"Très bon résultat. Reprends les corrections des questions difficiles.":score>=22?"Niveau encourageant. Les erreurs indiquent les relations et les hypothèses à retravailler.":"Cette série était volontairement exigeante. Lis les justifications puis relance un QCM avec de nouvelles variantes.";$("reviewList").innerHTML=quiz.map((q,i)=>{let ok=answers[i]===q.a,user=answers[i]===null?"Sans réponse":answers[i]?"Vrai":"Faux";return `<article class="review ${ok?"good":"bad"}"><h3>${i+1}. ${esc(q.q)}</h3><span class="tag ${ok?"good":"bad"}">${ok?"Correct":"À revoir"}</span><span class="tag neutral">Ta réponse : ${user}</span><span class="tag neutral">Réponse attendue : ${q.a?"Vrai":"Faux"}</span><div class="explain"><b>Raisonnement / correction</b><br>${esc(q.e)}</div></article>`}).join("");$("progress").style.width="100%";show("result");}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("startBtn").onclick=startQuiz;$("againBtn").onclick=startQuiz;$("homeBtn").onclick=()=>show("home");$("formulaBtn").onclick=()=>show("formulas");$("resultFormulaBtn").onclick=()=>show("formulas");$("backBtn").onclick=()=>show(quiz.length?"result":"home");$("trueBtn").onclick=()=>choose(true);$("falseBtn").onclick=()=>choose(false);$("nextBtn").onclick=next;$("prevBtn").onclick=prev;$("finishBtn").onclick=finish;
+document.addEventListener("keydown",e=>{if(!$("quiz").classList.contains("hidden")){if(e.key==="ArrowRight")next();if(e.key==="ArrowLeft")prev();if(e.key.toLowerCase()==="v")choose(true);if(e.key.toLowerCase()==="f")choose(false);}});
+</script></body></html>
